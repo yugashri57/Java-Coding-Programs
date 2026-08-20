@@ -1,0 +1,21 @@
+import java.util.Scanner;
+public class Main
+{
+	public static void main(String[] args) {
+		Scanner sc=new Scanner(System.in);
+		int amnt=sc.nextInt();
+		int arr[]={2000,500,200,100,50,20,10,5,1};
+		int count[]=new int[9];
+		for(int i=0;i<count.length;i++){
+		    if(amnt>=arr[i]){
+		        count[i]=amnt/arr[i];
+		        amnt=amnt%arr[i];
+		    }
+		}
+		for(int i=0;i<9;i++){
+		    if(count[i]>0){
+		        System.out.print(arr[i]+":"+count[i]);
+		    }
+		}
+	}
+}
