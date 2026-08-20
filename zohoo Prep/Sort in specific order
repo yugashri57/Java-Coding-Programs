@@ -1,0 +1,30 @@
+class Solution {
+    public void sortIt(int[] arr) {
+        int n=arr.length;
+        ArrayList<Integer>odd=new ArrayList<>();
+        ArrayList<Integer>even=new ArrayList<>();
+        ArrayList<Integer>result=new ArrayList<>();
+        for(int i=0;i<n;i++){
+            if(arr[i]%2==0){
+                even.add(arr[i]);
+            }
+            else{
+                odd.add(arr[i]);
+            }
+        }
+        
+        Collections.sort(even);
+        odd.sort((a,b)->b-a);
+        //int len=odd.size()+even.size();
+        for(int i=0;i<odd.size();i++){
+            result.add(odd.get(i));
+        }
+        for(int i=0;i<even.size();i++){
+            result.add(even.get(i));
+        }
+        for(int i=0;i<n;i++){
+            arr[i]=result.get(i);
+        }
+        
+    }
+}
